@@ -1,0 +1,21 @@
+# Uso: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Em produção usamos as imagens "prod" (build multi-stage, servidas via Nginx/Gunicorn),
+# sem volumes de código montado e com restart policies mais rígidas.
+
+services:
+  backend:
+    restart: always
+    environment:
+      FLASK_DEBUG: "0"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: always
+
+  nginx:
+    restart: always
+    ports:
+      - "80:80"

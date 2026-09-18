@@ -1,0 +1,19 @@
+# Ambiente
+.env
+
+# Node
+node_modules/
+frontend/build/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Docker
+*.log
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,36 @@
+# Este arquivo é carregado AUTOMATICAMENTE junto com docker-compose.yml
+# quando você roda: docker compose up
+#
+# Ele ativa hot-reload, mapeia código local via volume e expõe portas
+# diretamente para facilitar debug em ambiente de desenvolvimento.
+
+services:
+  backend:
+    environment:
+      FLASK_DEBUG: "1"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "5000:5000"
+    command: ["python", "app.py"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      REACT_APP_API_URL: "http://localhost:5000/api"
+
+  nginx:
+    # Em dev o frontend e o dev-server do CRA (porta 3000), nao o nginx da
+    # imagem de producao (porta 80) - por isso uma config de proxy propria.
+    volumes:
+      - ./nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:80"
