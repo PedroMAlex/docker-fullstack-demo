@@ -1,5 +1,7 @@
 # 🐳 Docker Fullstack Demo
 
+[![Docker publish](https://github.com/PedroMAlex/docker-fullstack-demo/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/PedroMAlex/docker-fullstack-demo/actions/workflows/docker-publish.yml)
+
 Projeto de estudo para colocar em prática conceitos de Docker em um ambiente
 fullstack completo: **React** (frontend) + **Flask** (backend/API) +
 **PostgreSQL** (banco de dados) + **Redis** (cache) + **Nginx** (proxy reverso),
